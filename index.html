@@ -1,0 +1,153 @@
+<html>
+<head>
+    <title>Food You Like App by Kamal Sir</title>
+    <style>
+        * {
+            font-family: 'Segoe UI', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to right, #a8edea, #fed6e3);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            background-color: #333;
+            color: white;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            margin: 0;
+        }
+
+        form {
+            margin-top: 40px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        input[type=text] {
+            width: 100%;
+            padding: 15px;
+            font-size: 22px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .radio-group {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .radio-group label {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-group input[type=radio] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        input[type=submit] {
+            margin-top: 30px;
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            background-color: #00b894;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type=submit]:hover {
+            background-color: #019875;
+        }
+
+        h2#msg {
+            margin-top: 30px;
+            color: #2d3436;
+            font-size: 28px;
+        }
+
+        @media (max-width: 600px) {
+            * {
+                font-size: 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            input[type=submit] {
+                font-size: 20px;
+            }
+
+            .radio-group label {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🍲 Food You Like App 🍛</h1>
+
+    <form onsubmit="show()">
+        <input type="text" id="name" placeholder="Enter Name" />
+        <div class="radio-group">
+            <label><input type="radio" name="f" id="ni" /> North Indian</label>
+            <label><input type="radio" name="f" id="si" checked /> South Indian</label>
+            <label><input type="radio" name="f" id="ff" /> Fast Food</label>
+        </div>
+        <input type="submit" value="Submit" />
+    </form>
+
+    <h2 id="msg"></h2>
+
+    <script>
+        function show() {
+            event.preventDefault();
+
+            let name = document.getElementById("name");
+            let ni = document.getElementById("ni");
+            let si = document.getElementById("si");
+            let ff = document.getElementById("ff");
+            let msg = document.getElementById("msg");
+
+            if (name.value.trim() === "") {
+                alert("Name cannot be empty");
+                msg.innerHTML = "";
+                name.focus();
+                return;
+            }
+
+            if (!name.value.match("^[A-Za-z ]+$")) {
+                alert("Name can contain only alphabets");
+                name.value = "";
+                msg.innerHTML = "";
+                name.focus();
+                return;
+            }
+
+            let food = ni.checked ? "North Indian" : si.checked ? "South Indian" : "Fast Food";
+            msg.innerHTML = `🍽️ Name = <b>${name.value}</b>, Food = <b>${food}</b>`;
+        }
+    </script>
+</body>
+</html>
